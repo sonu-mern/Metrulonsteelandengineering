@@ -1,0 +1,60 @@
+import {
+  Cylinder,
+  CornerDownRight,
+  Cog,
+  CircleDot,
+  GitBranch,
+  Bolt,
+  Layers,
+  Disc3,
+  Flame,
+  FlaskConical,
+  Zap,
+  Gauge,
+  Building2,
+  Droplets,
+  Beaker,
+  Ship,
+  Sprout,
+  Pill,
+  Microscope,
+  Warehouse,
+  Ruler,
+  Package,
+  FileCheck,
+  Timer,
+  Box,
+} from 'lucide-react'
+
+const map = {
+  pipe: Cylinder,
+  elbow: CornerDownRight,
+  forged: Cog,
+  flange: CircleDot,
+  olet: GitBranch,
+  bolt: Bolt,
+  plate: Layers,
+  ring: Disc3,
+  flame: Flame,
+  flask: FlaskConical,
+  zap: Zap,
+  gauge: Gauge,
+  building: Building2,
+  droplets: Droplets,
+  beaker: Beaker,
+  ship: Ship,
+  sprout: Sprout,
+  pill: Pill,
+  microscope: Microscope,
+  warehouse: Warehouse,
+  ruler: Ruler,
+  package: Package,
+  filecheck: FileCheck,
+  timer: Timer,
+}
+
+/** Renders a lucide icon from a string key stored in the data files. */
+export default function Icon({ name, ...props }) {
+  const Cmp = map[name] || Box
+  return <Cmp aria-hidden="true" {...props} />
+}

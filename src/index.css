@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-navy: #0a2e73;
+  --color-navy-deep: #061a44;
+  --color-royal: #1f5fd1;
+  --color-steel: #b8bec7;
+  --color-steel-light: #e9edf2;
+  --color-gunmetal: #4a4f57;
+  --color-molten: #f28c28;
+  --color-molten-dark: #d9741a;
+  --font-display: 'Barlow Condensed', 'Oswald', sans-serif;
+  --font-sans: 'Inter', 'Manrope', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-gunmetal antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold uppercase tracking-wide text-navy-deep;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-molten);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Dark blueprint section: navy with faint engineering grid */
+.blueprint {
+  background-color: var(--color-navy-deep);
+  background-image:
+    linear-gradient(rgba(184, 190, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 190, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(184, 190, 199, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 190, 199, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  color: #dbe3f0;
+}
+.blueprint h1,
+.blueprint h2,
+.blueprint h3,
+.blueprint h4 {
+  color: #fff;
+}
+
+/* Light brushed-steel section */
+.brushed {
+  background-color: var(--color-steel-light);
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5) 0,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(74, 79, 87, 0.035) 3px,
+    rgba(255, 255, 255, 0) 5px
+  );
+}
+
+/* Diagonal dividers taken from the slanted M */
+.slant-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  padding-bottom: calc(3.5vw + 4rem);
+}
+.slant-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+  padding-top: calc(3.5vw + 4rem);
+}
+.slant-both {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  padding-top: calc(3.5vw + 4rem);
+  padding-bottom: calc(3.5vw + 4rem);
+}
+.pull-up {
+  margin-top: -3.5vw;
+}
+
+/* Steel shine sweep on hover (transform only) */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.45) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+.chip {
+  @apply inline-block rounded-sm border border-steel bg-white px-2.5 py-1 font-mono text-xs text-navy;
+}
+.blueprint .chip {
+  @apply border-royal/50 bg-white/5 text-steel-light;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 35s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

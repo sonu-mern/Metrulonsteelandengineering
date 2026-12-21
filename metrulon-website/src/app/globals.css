@@ -1,0 +1,309 @@
+@import 'tailwindcss';
+@config "../../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-gunmetal antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold uppercase tracking-wide text-navy-deep;
+  }
+  a,
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 3px solid #f28c28;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Dark blueprint section: navy with a faint engineering grid */
+.blueprint {
+  background-color: #061a44;
+  background-image:
+    linear-gradient(rgba(184, 190, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 190, 199, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(184, 190, 199, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 190, 199, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+  color: #dbe3f0;
+}
+.blueprint h1,
+.blueprint h2,
+.blueprint h3,
+.blueprint h4 {
+  color: #fff;
+}
+
+/* Light brushed-steel section */
+.brushed {
+  background-color: #e9edf2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.5) 0,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(74, 79, 87, 0.035) 3px,
+    rgba(255, 255, 255, 0) 5px
+  );
+}
+
+/* Diagonal dividers taken from the slanted M of the logo */
+.slant-bottom {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  padding-bottom: calc(3.5vw + 4rem);
+}
+.slant-top {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% 100%, 0 100%);
+  padding-top: calc(3.5vw + 4rem);
+}
+.slant-both {
+  clip-path: polygon(0 3.5vw, 100% 0, 100% calc(100% - 3.5vw), 0 100%);
+  padding-top: calc(3.5vw + 4rem);
+  padding-bottom: calc(3.5vw + 4rem);
+}
+.pull-up {
+  margin-top: -3.5vw;
+}
+
+/* Steel shine sweep on hover (transform only) */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.shine:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+.chip {
+  @apply inline-block rounded-sm border border-steel bg-white px-2.5 py-1 font-mono text-xs text-navy;
+}
+.blueprint .chip {
+  @apply border-royal/50 bg-white/5 text-steel-light;
+}
+
+.container-x {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+.card-lift {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px -16px rgba(6, 26, 68, 0.45);
+}
+
+/* Scroll reveal: content is visible in HTML. JS adds .rv-hidden only to below-the-fold elements. */
+.rv {
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv-hidden {
+  opacity: 0;
+}
+.rv-hidden.rv-up {
+  transform: translateY(32px);
+}
+.rv-hidden.rv-left {
+  transform: translateX(-56px);
+}
+.rv-hidden.rv-right {
+  transform: translateX(56px);
+}
+.rv-hidden.rv-zoom {
+  transform: scale(0.88);
+}
+.rv-hidden.rv-fade {
+  transform: none;
+}
+
+/* Heading underline that draws itself when the section scrolls in */
+.rv-bar {
+  display: block;
+  height: 4px;
+  width: 64px;
+  margin-top: 14px;
+  background: #f28c28;
+  transform-origin: left;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s;
+}
+.rv-hidden .rv-bar {
+  transform: scaleX(0);
+}
+.center-bar .rv-bar {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center;
+}
+
+/* Hero headline line-by-line reveal (pure CSS, so the h1 is present in the HTML) */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+.line-in {
+  display: block;
+  animation: lineIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes lineIn {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
+@keyframes slowZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.slow-zoom {
+  animation: slowZoom 24s ease-in-out infinite alternate;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Hero slider */
+.slide-bg {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.slide-bg.is-active {
+  opacity: 1;
+}
+.slide-bg.is-active img {
+  animation: heroZoom 9s ease-out both;
+}
+@keyframes heroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.12);
+  }
+}
+.hero-slide {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.4s ease,
+    visibility 0s 0.4s;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease 0.25s;
+}
+.hero-slide .line-in {
+  animation: none;
+  transform: translateY(105%);
+}
+.hero-slide.is-active .line-in {
+  animation: lineIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.hero-slide .hero-fade {
+  opacity: 0;
+}
+.hero-slide.is-active .hero-fade {
+  animation: fadeUp 0.6s ease both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Cursor follower (mouse only) */
+.cursor-ring,
+.cursor-dot {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 9999px;
+  will-change: transform;
+  transition:
+    opacity 0.25s ease,
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 2px solid rgba(242, 140, 40, 0.85);
+}
+.cursor-ring[data-hot='1'] {
+  background-color: rgba(242, 140, 40, 0.18);
+  border-color: #f28c28;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: #f28c28;
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring,
+  .cursor-dot {
+    display: none;
+  }
+}
