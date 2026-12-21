@@ -78,6 +78,7 @@ export default function Navbar() {
   const active = (href) => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
+    <>
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-transform duration-300',
@@ -216,8 +217,10 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+    </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer: kept outside <header> because the header's transform would otherwise
+          become the containing block for this fixed overlay and clip it to the header height. */}
       <div
         className={cn('fixed inset-0 z-50 lg:hidden', drawer ? 'visible' : 'invisible')}
         aria-hidden={!drawer}
@@ -283,6 +286,6 @@ export default function Navbar() {
           </a>
         </div>
       </div>
-    </header>
+    </>
   )
 }

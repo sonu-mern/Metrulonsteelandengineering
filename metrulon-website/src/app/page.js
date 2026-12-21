@@ -6,7 +6,9 @@ import Testimonials from '@/components/sections/Testimonials'
 import GalleryGrid from '@/components/sections/GalleryGrid'
 import { galleryPhotos } from '@/data/content'
 import {
+  BusinessSection,
   CategoryGrid,
+  CertificatesSection,
   ClientMarquee,
   IndustriesSection,
   InspectionStrip,
@@ -76,6 +78,7 @@ export default function HomePage() {
       </section>
 
       <WhySection />
+      <BusinessSection />
 
       <section className="brushed slant-both pull-up relative" aria-labelledby="proc-title">
         <div className="container-x">
@@ -107,6 +110,8 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      <CertificatesSection />
 
       <section className="container-x py-14" aria-labelledby="gallery-title">
         <Reveal className="flex flex-wrap items-end justify-between gap-4">

@@ -78,6 +78,27 @@ export const certifications = [
   { name: 'Third-party inspection agencies', status: 'TODO: confirm with client' },
 ]
 
+/**
+ * Home page "Our certificates" cards. To publish a certificate, put its scan in
+ * public/images/certificates/ and set `image` (and optionally `number`, `validUntil`).
+ * Entries without an image show a "copy on request" placeholder.
+ * TODO: confirm with client which certificates the company holds before adding any image.
+ */
+export const certificateCards = [
+  { name: 'ISO 9001', text: 'Quality management system.', image: '', number: '', validUntil: '' },
+  { name: 'IBR approval', text: 'For boiler tubes and pressure piping.', image: '', number: '', validUntil: '' },
+  { name: 'Mill and vendor approvals', text: 'Approved supply sources and vendor listings.', image: '', number: '', validUntil: '' },
+  { name: 'Inspection agency reports', text: 'Third-party inspection on buyer request.', image: '', number: '', validUntil: '' },
+]
+
+/** Home page "Our business" section. Only describes what the rest of the site already states. */
+export const businessLines = [
+  { icon: 'forged', title: 'Manufacturing', text: 'Butt weld fittings, flanges, olets and bends made at our two plants in Vasai.' },
+  { icon: 'package', title: 'Stockist and supplier', text: 'Pipes, plates and bars supplied from approved mills, with a mill test certificate.' },
+  { icon: 'ship', title: 'Export', text: 'Export-grade packing, marking and documents, shipped from near Mumbai port.' },
+  { icon: 'ruler', title: 'Custom orders', text: 'Non-standard sizes, schedules and lengths made to your drawing.' },
+]
+
 /** TODO: replace with real, permitted testimonials. These are marked placeholders. */
 export const testimonials = [
   { quote: 'Placeholder testimonial. Replace with a real customer comment on delivery, documents or quality.', name: 'Customer name', role: 'Role, Company' },

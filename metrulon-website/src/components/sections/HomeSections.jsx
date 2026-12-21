@@ -9,7 +9,8 @@ import { SectionHeading } from '@/components/ui/PageHeader'
 import QuoteForm from '@/components/forms/QuoteForm'
 import { categories } from '@/data/categories'
 import { stats } from '@/data/stats'
-import { benefits, certifications, standardsList } from '@/data/content'
+import { benefits, businessLines, certificateCards, certifications, standardsList } from '@/data/content'
+import { company } from '@/data/company'
 import { industries } from '@/data/industries'
 import { clients } from '@/data/clients'
 import { getProductsByCategory } from '@/data/products'
@@ -104,6 +105,101 @@ export function WhySection() {
               <Icon name={b.icon} className="size-9 text-royal" />
               <h3 className="mt-4 text-2xl">{b.title}</h3>
               <p className="mt-2 text-sm leading-relaxed">{b.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function BusinessSection() {
+  return (
+    <section className="blueprint slant-both pull-up relative" aria-labelledby="biz-title">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.2fr]">
+        <Reveal variant="left">
+          <SectionHeading
+            eyebrow="Our business"
+            title="Manufacturer, stockist and exporter"
+            text={`${company.name} supplies piping materials to refineries, power plants, fabricators and traders from our Mumbai sales office and two plants in Vasai.`}
+          />
+          <span id="biz-title" className="sr-only">
+            Our business
+          </span>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Button href="/about" variant="outline">
+              About us
+            </Button>
+            <Button href="/contact" variant="cta">
+              Request a Quote
+            </Button>
+          </div>
+        </Reveal>
+        <ul className="grid gap-4 sm:grid-cols-2">
+          {businessLines.map((b, i) => (
+            <Reveal
+              as="li"
+              key={b.title}
+              variant="zoom"
+              delay={(i % 2) * 80}
+              className="card-lift rounded-sm border border-white/15 bg-white/5 p-5"
+            >
+              <Icon name={b.icon} className="size-8 text-molten" />
+              <h3 className="mt-3 text-2xl">{b.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-steel-light">{b.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function CertificatesSection() {
+  return (
+    <section className="slant-both pull-up relative bg-white" aria-labelledby="certs-title">
+      <div className="container-x">
+        <Reveal className="flex flex-wrap items-end justify-between gap-4">
+          <SectionHeading
+            eyebrow="Certificates"
+            title="Approvals and certificates"
+            text="Copies of our certificates are shared with every quotation on request."
+          />
+          <span id="certs-title" className="sr-only">
+            Certificates
+          </span>
+          <Button href="/downloads" variant="outlineDark">
+            Downloads
+          </Button>
+        </Reveal>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {certificateCards.map((c, i) => (
+            <Reveal as="li" key={c.name} variant="zoom" delay={(i % 4) * 80} className="card-lift rounded-sm border border-steel bg-steel-light p-4">
+              <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-sm border border-steel bg-white">
+                {c.image ? (
+                  <Image
+                    src={c.image}
+                    alt={`${c.name} certificate`}
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 100vw"
+                    className="object-contain"
+                  />
+                ) : (
+                  <div className="p-4 text-center">
+                    <ShieldCheck className="mx-auto size-12 text-royal/70" aria-hidden="true" />
+                    <p className="mt-3 text-sm text-gunmetal">Copy available on request</p>
+                  </div>
+                )}
+              </div>
+              <h3 className="mt-4 text-2xl">{c.name}</h3>
+              <p className="mt-1 text-sm leading-relaxed">{c.text}</p>
+              {(c.number || c.validUntil) && (
+                <p className="mt-2 font-mono text-xs text-gunmetal">
+                  {c.number && `No. ${c.number}`}
+                  {c.number && c.validUntil && ' · '}
+                  {c.validUntil && `Valid until ${c.validUntil}`}
+                </p>
+              )}
             </Reveal>
           ))}
         </ul>
